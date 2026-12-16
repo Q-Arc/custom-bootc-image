@@ -1,20 +1,29 @@
 FROM quay.io/fedora/fedora-bootc:45
 
-RUN dnf group install -y container-management workstation-product virtualization development-tools c-development 
+# Remove nano-default-editor before installing vim-default-editor to avoid default-editor conflicts,
+# group package installations into fewer layers, and clean up DNF caches and temporary files.
+RUN dnf remove -y nano-default-editor && \
+    dnf group install -y \
+        container-management \
+        workstation-product \
+        virtualization \
+        development-tools \
+        c-development \
+        fonts \
+        gnome-desktop && \
+    dnf group install -y --with-optional libreoffice && \
+    dnf install -y \
+        btop \
+        nano \
+        flatpak \
+        vim-default-editor && \
+    dnf clean all && \
+    rm -rf /var/cache/* /tmp/* /var/tmp/*
 
-RUN dnf group install -y fonts gnome-desktop
-
-RUN dnf group install -y --with-optional libreoffice
-
-RUN dnf remove -y nano-default-editor
-
-RUN dnf -y install \
-    btop nano flatpak \
-    vim-default-editor && \
-    dnf clean all
-
+# Automate COPR setup non-interactively and install keyd, then clean caches and /tmp
 RUN dnf copr enable -y alternateved/keyd && \
     dnf install -y keyd && \
-    dnf clean all
+    dnf clean all && \
+    rm -rf /var/cache/* /tmp/* /var/tmp/*
 
 RUN bootc container lint
