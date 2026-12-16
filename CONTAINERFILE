@@ -14,6 +14,7 @@ RUN dnf remove -y nano-default-editor && \
     dnf group install -y --with-optional libreoffice && \
     dnf install -y \
         btop \
+        emacs-pgtk \
         nano \
         flatpak \
         vim-default-editor && \
