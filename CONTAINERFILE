@@ -20,9 +20,10 @@ RUN dnf remove -y nano-default-editor && \
     dnf clean all && \
     rm -rf /var/cache/* /tmp/* /var/tmp/*
 
-# Automate COPR setup non-interactively and install keyd, then clean caches and /tmp
+# Install keyd and enable its systemd unit for boot
 RUN dnf copr enable -y alternateved/keyd && \
     dnf install -y keyd && \
+    systemctl enable keyd.service && \
     dnf clean all && \
     rm -rf /var/cache/* /tmp/* /var/tmp/*
 
