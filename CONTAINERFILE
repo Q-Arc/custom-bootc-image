@@ -27,4 +27,9 @@ RUN dnf copr enable -y alternateved/keyd && \
     dnf clean all && \
     rm -rf /var/cache/* /tmp/* /var/tmp/*
 
+# Set graphical boot target, add Flathub, and enable keyd + auto-updates
+RUN systemctl set-default graphical.target && \
+    systemctl enable bootc-fetch-apply-updates.timer && \
+    flatpak remote-add --if-not-exists --system flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+
 RUN bootc container lint
