@@ -13,4 +13,8 @@ RUN dnf -y install \
     vim-default-editor && \
     dnf clean all
 
+RUN dnf copr enable alternateved/keyd
+
+RUN dnf install keyd
+
 RUN bootc container lint
